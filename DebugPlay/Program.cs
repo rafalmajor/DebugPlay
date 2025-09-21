@@ -1,5 +1,6 @@
-﻿using System.Text;
-using System.Threading.Tasks;
+﻿using DebugPlay;
+using MiniGameLib;
+using System.Text;
 
 Console.OutputEncoding = Encoding.UTF8;
 
@@ -12,7 +13,7 @@ Console.CancelKeyPress += (_, e) =>
 };
 
 Console.WriteLine("DebugLoop (.NET 8) — wpisz 'help' aby zobaczyć komendy. Ctrl+C lub 'exit' aby zakończyć.");
-
+ 
 while (!cts.IsCancellationRequested)
 {
     Console.Write("> ");
@@ -81,29 +82,29 @@ static async Task<bool> ExecuteCommandAsync(string input, CancellationToken ct)
         case "time":
             Console.WriteLine(DateTimeOffset.UtcNow.ToString("u")); // 2025-09-19 05:03:34Z
             break;
+        case "thread":
+            // --- START: wątek drukujący "Test" ---
+            var printer = new TestPrinter(TimeSpan.FromSeconds(1)); // co sekundę
+            printer.Start(ct);
+            // --- END: wątek drukujący "Test" ---
 
-        case "sum":
+            break;
+        case "loop":
+            int end = Convert.ToInt32(args[1]);
+            int result = 0;
+
+            for (int i = 0; i < end; i++)
             {
-                if (args.Length == 0)
-                {
-                    Console.WriteLine("Użycie: sum 1 2 3");
-                    break;
-                }
-
-                long total = 0;
-                foreach (var a in args)
-                {
-                    if (!long.TryParse(a, out var n))
-                    {
-                        Console.WriteLine($"'{a}' nie jest liczbą całkowitą.");
-                        return false;
-                    }
-                    total += n;
-                }
-                Console.WriteLine(total);
-                break;
+                result += i;
             }
 
+            Console.WriteLine(DateTimeOffset.UtcNow.ToString("u")); 
+
+            break;
+        case "game":
+            var game = new Game();
+            game.PlayAsync();
+            break;
         case "err":
             // Celowy wyjątek do ćwiczeń debugowania
             throw new InvalidOperationException("To jest kontrolowany wyjątek dla ćwiczeń debugowania.");
