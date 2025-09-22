@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.36105.23 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DebugPlay", "DebugPlay.csproj", "{783DBA53-54F6-E3B4-14B2-44504B14FA3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniGameLib", "..\MiniGameLib\MiniGameLib.csproj", "{F3A5825E-4243-4457-8DE5-0E30404C20DD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{783DBA53-54F6-E3B4-14B2-44504B14FA3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{783DBA53-54F6-E3B4-14B2-44504B14FA3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{783DBA53-54F6-E3B4-14B2-44504B14FA3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{783DBA53-54F6-E3B4-14B2-44504B14FA3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3A5825E-4243-4457-8DE5-0E30404C20DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3A5825E-4243-4457-8DE5-0E30404C20DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3A5825E-4243-4457-8DE5-0E30404C20DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3A5825E-4243-4457-8DE5-0E30404C20DD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7F88F6F9-4B33-42B3-B29E-38781949F126}
+	EndGlobalSection
+EndGlobal
