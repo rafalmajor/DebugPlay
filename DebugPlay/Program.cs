@@ -1,5 +1,6 @@
 ﻿using DebugPlay;
 using MiniGameLib;
+using System.Diagnostics;
 using System.Text;
 
 Console.OutputEncoding = Encoding.UTF8;
@@ -108,6 +109,9 @@ static async Task<bool> ExecuteCommandAsync(string input, CancellationToken ct)
         case "err":
             // Celowy wyjątek do ćwiczeń debugowania
             throw new InvalidOperationException("To jest kontrolowany wyjątek dla ćwiczeń debugowania.");
+        case "debugger":
+            Debugger.Launch();
+            break;
 
         default:
             Console.WriteLine($"Nieznane polecenie: {cmd}. Napisz 'help'.");
