@@ -1,0 +1,89 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": ".NET Core Launch (console)",
+            "type": "coreclr",
+            "request": "launch",
+            
+            "program": "${workspaceFolder}/DebugPlay/bin/Debug/net8.0/DebugPlay.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            
+            "console": "internalConsole",
+            "symbolOptions": {
+                "searchPaths": [
+                    "${workspaceFolder}/DebugPlay/bin/Debug/net8.0",
+                    "${workspaceFolder}/MiniGameLib/bin/Debug/net8.0"
+                ],
+                "searchMicrosoftSymbolServer": true,
+                "searchNuGetOrgSymbolServer": true,
+                "moduleFilter": {
+                    "mode": "loadAllButExcluded",
+                    "excludedModules": ["System.*", "Microsoft.*", "mscorlib.dll"]
+                }
+            },
+            "preLaunchTask": "build",
+            "stopAtEntry": false,
+            "justMyCode": false,          
+            "enableStepFiltering": true,
+            "logging": {
+                "exceptions": true,
+                "moduleLoad": true,
+                "threadExit": true,
+                "diagnosticsLog": {
+                    "protocolMessages": false
+                }
+            },
+            "sourceLinkOptions": {
+                "enabled": true,
+                "allowedDomains": ["github.com", "raw.githubusercontent.com", "dev.azure.com", "visualstudio.com"],
+                "cacheSourceFiles": true
+            }
+        },
+        {
+            "name": ".NET Core Launch (External Terminal)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/DebugPlay/bin/Debug/net8.0/DebugPlay.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "console": "externalTerminal",
+            "symbolOptions": {
+                "searchPaths": [
+                    "${workspaceFolder}/DebugPlay/bin/Debug/net8.0",
+                    "${workspaceFolder}/MiniGameLib/bin/Debug/net8.0"
+                ],
+                "searchMicrosoftSymbolServer": false,
+                "searchNuGetOrgSymbolServer": false,
+                "moduleFilter": {
+                    "mode": "loadAllButExcluded",
+                    "excludedModules": ["System.*", "Microsoft.*", "mscorlib.dll"]
+                }
+            },
+            "justMyCode": false,
+            "enableStepFiltering": true,
+            "logging": {
+                "moduleLoad": false,
+                "diagnosticsLog": {
+                    "protocolMessages": false
+                }
+            },
+            "sourceLinkOptions": {
+                "enabled": true,
+                "allowedDomains": ["github.com", "raw.githubusercontent.com"],
+                "cacheSourceFiles": true
+            }
+        },
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        }
+    ]
+}
