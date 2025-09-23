@@ -9,6 +9,38 @@ namespace MiniGameLib
     public class Game
     {
         private List<Ship> ships;
+        private static int _round = 1;
+        private static Ship _attacker1;
+
+        public Ship Attacker1 
+        { 
+            get => _attacker1;
+            set 
+            {
+                // Data breakpoint: Break when attacker changes
+                if (_attacker1 != value && value != null)
+                {
+                    Console.WriteLine($"[DEBUG] Attacker changed to: {value.Name}");
+                    // Uncomment next line if you want to break on attacker change
+                    // System.Diagnostics.Debugger.Break();
+                }
+                _attacker1 = value;
+            }
+        }
+
+        public static int Round
+        {
+            get => _round;
+            set
+            {
+                // Data breakpoint: Break when round reaches a specific value
+                if (value >= 5)
+                {
+                    //System.Diagnostics.Debugger.Break();
+                }
+                _round = value;
+            }
+        }
 
         public Game()
         {
@@ -23,7 +55,8 @@ namespace MiniGameLib
 
         public async Task PlayAsync()
         {
-            int round = 1;
+            Round = 1; // Reset the static round counter
+            Attacker1 = null; // Reset the global attacker
 
             Console.WriteLine("=== Bitwa statków (CLI, .NET 8) ===");
             Console.WriteLine("Każdy statek ma 30 HP i dwie metody ataku: 5 lub 10 obrażeń (wybór losowy).");
@@ -33,11 +66,13 @@ namespace MiniGameLib
             while (this.ships.Count(s => s.IsAlive) > 1)
             {
                 Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine($"\n--- Runda {round} ---");
+                Console.WriteLine($"\n--- Runda {Round} ---");
                 Console.ResetColor();
 
                 foreach (var attacker in this.ships)
                 {
+
+                    Attacker1 = attacker;
                     if (!attacker.IsAlive) continue;
 
                     // Wybierz losowy cel inny niż atakujący i wciąż żywy
@@ -59,7 +94,7 @@ namespace MiniGameLib
                     await Task.Delay(300);
                 }
 
-                round++;
+                Round++;
             }
 
             // --- Wynik ---

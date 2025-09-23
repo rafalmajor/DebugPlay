@@ -1,7 +1,7 @@
 ﻿namespace MiniGameLib
 {
 
-    internal sealed class Ship
+    public sealed class Ship
     {
         public string Name { get; }
         public int Hp { get; private set; } = 30;
