@@ -4,7 +4,7 @@
     public sealed class Ship
     {
         public string Name { get; }
-        public int Hp { get; private set; } = 30;
+        public int Hp { get; private set; } = 300;
         public bool IsAlive => Hp > 0;
 
         public Ship(string name) => Name = name;
