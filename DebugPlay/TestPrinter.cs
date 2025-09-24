@@ -11,17 +11,17 @@ namespace DebugPlay
 
         public TestPrinter(TimeSpan? interval = null)
         {
-            _interval = interval ?? TimeSpan.FromSeconds(1); // domyślnie co 1s
+            _interval = interval ?? TimeSpan.FromSeconds(1); // default every 1s
         }
 
         public void Start(CancellationToken token)
         {
             if (_thread != null)
-                throw new InvalidOperationException("TestPrinter już został uruchomiony.");
+                throw new InvalidOperationException("TestPrinter has already been started.");
 
             _thread = new Thread(() => Run(token))
             {
-                IsBackground = true, // proces nie będzie blokowany przy wyjściu
+                IsBackground = true, // process won't be blocked on exit
                 Name = "TestPrinter"
             };
             _thread.Start();
@@ -33,12 +33,12 @@ namespace DebugPlay
             {
                 while (!token.IsCancellationRequested)
                 {
-                    // Widoczne oznaczenie, że to linia z wątku w tle
+                    // Visible indication that this is a line from background thread
                     Console.ForegroundColor = ConsoleColor.DarkCyan;
                     Console.WriteLine("[BG] Test");
                     Console.ResetColor();
 
-                    // Czekaj z możliwością przerwania przez token
+                    // Wait with possibility of interruption by token
                     if (token.WaitHandle.WaitOne(_interval))
                         break;
                 }
