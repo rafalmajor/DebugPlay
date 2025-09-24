@@ -10,28 +10,28 @@
         public Ship(string name) => Name = name;
 
         /// <summary>
-        /// Wybiera losową metodę ataku (5 lub 10) i zadaje obrażenia celowi.
+        /// Selects a random attack method (5 or 10 damage) and deals damage to the target.
         /// </summary>
         public void Attack(Ship target)
         {
-            int damage = Random.Shared.Next(2) == 0 ? 5 : 10; // losowo 5 albo 10
-                                                              // Informacja o ataku
+            int damage = Random.Shared.Next(2) == 0 ? 5 : 10; // randomly 5 or 10
+                                                              // Attack information
             Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine($"{Name} atakuje {target.Name} (atak {(damage == 5 ? "lekki" : "silny")}, {damage} dmg)");
+            Console.WriteLine($"{Name} attacks {target.Name} ({(damage == 5 ? "light" : "heavy")} attack, {damage} dmg)");
             Console.ResetColor();
 
             target.TakeDamage(damage);
         }
 
         /// <summary>
-        /// Otrzymanie obrażeń — HP nie spada poniżej zera, komunikat na konsolę.
+        /// Takes damage — HP does not go below zero, displays message to console.
         /// </summary>
         public void TakeDamage(int amount)
         {
             Hp = Math.Max(Hp - amount, 0);
 
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine($"{Name} oberwał za {amount} — pozostało {Hp} HP");
+            Console.WriteLine($"{Name} took {amount} damage — {Hp} HP remaining");
             Console.ResetColor();
         }
     }

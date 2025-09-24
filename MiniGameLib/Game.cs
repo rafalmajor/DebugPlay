@@ -9,24 +9,18 @@ namespace MiniGameLib
     public class Game
     {
         private List<Ship> ships;
-        private static int _round = 1;
-        private static Ship _currentAttacker;
+        private Ship _currentAttacker;
 
-        public static Ship CurrentAttacker 
+        public Ship CurrentAttacker 
         { 
             get => _currentAttacker;
             set => _currentAttacker = value;
         }
 
-        public static int Round
-        {
-            get => _round;
-            set => _round = value;
-        }
 
         public Game()
         {
-            // --- Inicjalizacja gry ---
+            // --- Game initialization ---
             this.ships = new List<Ship>
             {
                 new Ship("Orion"),
@@ -37,18 +31,18 @@ namespace MiniGameLib
 
         public async Task PlayAsync()
         {
-            Round = 1; // Reset the static round counter
+            int round = 1; // Reset the static round counter
             CurrentAttacker = null; // Reset the global attacker
 
-            Console.WriteLine("=== Bitwa statków (CLI, .NET 8) ===");
-            Console.WriteLine("Każdy statek ma 30 HP i dwie metody ataku: 5 lub 10 obrażeń (wybór losowy).");
-            Console.WriteLine("Statki atakują po kolei, wybierając losowo żywy cel.\n");
+            Console.WriteLine("=== Ship Battle (CLI, .NET 8) ===");
+            Console.WriteLine("Each ship has 30 HP and two attack methods: 5 or 10 damage (random choice).");
+            Console.WriteLine("Ships attack in turn, randomly selecting a living target.\n");
 
-            // --- Pętla główna ---
+            // --- Main loop ---
             while (this.ships.Count(s => s.IsAlive) > 1)
             {
                 Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine($"\n--- Runda {Round} ---");
+                Console.WriteLine($"\n--- Round {round} ---");
                 Console.ResetColor();
 
                 foreach (var attacker in this.ships)
@@ -56,7 +50,7 @@ namespace MiniGameLib
                     CurrentAttacker = attacker;
                     if (!attacker.IsAlive) continue;
 
-                    // Wybierz losowy cel inny niż atakujący i wciąż żywy
+                    // Select a random target other than the attacker and still alive
                     var possibleTargets = this.ships.Where(s => s.IsAlive && !ReferenceEquals(s, attacker)).ToList();
                     if (possibleTargets.Count == 0) break;
 
@@ -67,29 +61,29 @@ namespace MiniGameLib
                     if (!target.IsAlive)
                     {
                         Console.ForegroundColor = ConsoleColor.DarkRed;
-                        Console.WriteLine($"*** {target.Name} został zatopiony! ***");
+                        Console.WriteLine($"*** {target.Name} has been sunk! ***");
                         Console.ResetColor();
                     }
 
-                    // (Opcjonalnie) mała pauza dla czytelności
+                    // (Optional) small pause for readability
                     await Task.Delay(300);
                 }
 
-                Round++;
+                round++;
             }
 
-            // --- Wynik ---
+            // --- Result ---
             var winner = ships.FirstOrDefault(s => s.IsAlive);
             if (winner is not null)
             {
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine($"\nZwycięzca: {winner.Name} (pozostało {winner.Hp} HP)");
+                Console.WriteLine($"\nWinner: {winner.Name} ({winner.Hp} HP remaining)");
                 Console.ResetColor();
             }
             else
             {
                 Console.ForegroundColor = ConsoleColor.Yellow;
-                Console.WriteLine("\nRemis? Wygląda na to, że wszystkie statki poszły na dno.");
+                Console.WriteLine("\nDraw? It looks like all ships went down.");
                 Console.ResetColor();
             }
         }
