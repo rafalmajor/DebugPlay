@@ -127,7 +127,7 @@ namespace DebugPlay
                     // Intentional exception for debugging exercises
                     throw new InvalidOperationException("This is a controlled exception for debugging exercises.");
                 case "debugger":
-                    Debugger.Break();
+                    Debugger.Launch();
                     break;
 
                 default:
@@ -157,6 +157,11 @@ namespace DebugPlay
                 return await readTask;   // read line
             else
                 return null;             // canceled (Ctrl+C)
+        }
+
+        public static void Add(IntWrapper result, int value)
+        {
+            result.Value += value;
         }
 
     }
